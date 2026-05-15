@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | Ocean Bridge Digital Marketing Agency Thane</title>
+  <meta name="description" content="Get in touch with Ocean Bridge. Contact us for a free digital marketing consultation. Located in Thane, Mumbai." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <style>
+    .contact-page-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 60px; max-width: 1200px; margin: 0 auto; }
+    .info-card { background: #fff; border-radius: 16px; padding: 32px; border: 1px solid #e8edf3; margin-bottom: 20px; display: flex; align-items: flex-start; gap: 16px; transition: all 0.3s ease; }
+    .info-card:hover { box-shadow: 0 10px 30px rgba(0,0,0,0.08); border-color: rgba(201,151,62,0.3); }
+    .info-card-icon { width: 52px; height: 52px; background: linear-gradient(135deg, #0d1b2a, #2c4a6e); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+    .info-card-text h4 { color: #0d1b2a; font-weight: 700; margin-bottom: 6px; }
+    .info-card-text a, .info-card-text p { color: #6b7280; font-size: 0.9rem; text-decoration: none; line-height: 1.7; }
+    .info-card-text a:hover { color: #c9973e; }
+    .faq-item { border-bottom: 1px solid #e8edf3; padding: 20px 0; cursor: pointer; }
+    .faq-question { display: flex; justify-content: space-between; align-items: center; color: #0d1b2a; font-weight: 600; font-size: 0.95rem; }
+    .faq-answer { color: #6b7280; font-size: 0.88rem; line-height: 1.8; margin-top: 12px; display: none; }
+    .faq-item.open .faq-answer { display: block; }
+    .faq-item.open .faq-arrow { transform: rotate(180deg); }
+    .faq-arrow { transition: transform 0.3s ease; color: #c9973e; font-size: 1.1rem; }
+    .map-embed { border-radius: 16px; overflow: hidden; height: 280px; background: linear-gradient(135deg,#0d1b2a,#2c4a6e); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px; margin-top: 20px; }
+    @media(max-width:900px){ .contact-page-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">
+    <svg class="nav-logo-svg" viewBox="0 0 52 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="9" y1="4" x2="9" y2="58" stroke="#c8902a" stroke-width="3" stroke-linecap="round" class="logo-path"/>
+      <path d="M9 4 Q37 4 37 18 Q37 32 9 32" stroke="#c8902a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" class="logo-path-2"/>
+      <circle cx="28" cy="46" r="16" stroke="#c8902a" stroke-width="3" fill="none" class="logo-path-3"/>
+    </svg>
+    <span class="nav-logo-text">Ocean<span>Bridge</span></span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="case-studies.html">Case Studies</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+    <li><a href="contact.html" class="nav-cta">Get Started</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a>
+  <a href="case-studies.html">Case Studies</a><a href="contact.html">Contact</a>
+  <a href="contact.html" class="nav-cta" style="text-align:center;margin-top:8px;">Get Started</a>
+</div>
+
+<!-- PAGE HERO -->
+<div style="background:linear-gradient(135deg,#0a1628 0%,#1a2f4e 100%);padding:160px 5% 80px;text-align:center;position:relative;overflow:hidden;">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(201,151,62,0.1) 0%,transparent 70%);"></div>
+  <div style="position:relative;z-index:1;">
+    <p class="section-label">Let's Talk</p>
+    <h1 style="font-family:'Playfair Display',serif;font-size:clamp(2.2rem,4vw,3.5rem);color:#fff;margin-bottom:16px;">Get in <span style="color:#c9973e;font-style:italic;">Touch</span></h1>
+    <p style="color:rgba(255,255,255,0.7);max-width:560px;margin:0 auto;line-height:1.8;">Have a project in mind? Want a free audit? Or just want to say hello? We'd love to hear from you.</p>
+  </div>
+</div>
+
+<!-- MAIN CONTACT -->
+<section style="padding:100px 5%;background:#f8fafc;" class="fade-up">
+  <div class="contact-page-grid">
+
+    <!-- LEFT: INFO -->
+    <div>
+      <p class="section-label">Reach Out</p>
+      <h2 class="section-title" style="margin-bottom:32px;">We're Here to <span>Help You Grow</span></h2>
+
+      <div class="info-card">
+        <div class="info-card-icon">📍</div>
+        <div class="info-card-text">
+          <h4>Our Office</h4>
+          <p>601, Odyssey IT Park, Road No. 9,<br>Wagle Estate, Thane West,<br>Maharashtra – 400604</p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-icon">📞</div>
+        <div class="info-card-text">
+          <h4>Call / WhatsApp</h4>
+          <a href="tel:+918591230032">+91 85912 30032</a><br>
+          <a href="tel:+919768804672">+91 97688 04672</a>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-icon">✉️</div>
+        <div class="info-card-text">
+          <h4>Email</h4>
+          <a href="mailto:connect.oceanbridge@gmail.com">connect.oceanbridge@gmail.com</a>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-icon">🕒</div>
+        <div class="info-card-text">
+          <h4>Working Hours</h4>
+          <p>Monday – Saturday: 10:00 AM – 7:00 PM<br>Sunday: Closed</p>
+        </div>
+      </div>
+
+      <!-- Social -->
+      <div style="margin-top:8px;">
+        <p style="color:#0d1b2a;font-weight:600;margin-bottom:14px;">Follow Us On</p>
+        <div style="display:flex;gap:12px;">
+          <a href="#" class="social-link" style="width:44px;height:44px;border-radius:10px;font-size:0.85rem;font-weight:700;">FB</a>
+          <a href="#" class="social-link" style="width:44px;height:44px;border-radius:10px;font-size:0.85rem;font-weight:700;">IG</a>
+          <a href="#" class="social-link" style="width:44px;height:44px;border-radius:10px;font-size:0.85rem;font-weight:700;">LI</a>
+          <a href="#" class="social-link" style="width:44px;height:44px;border-radius:10px;font-size:0.85rem;font-weight:700;">YT</a>
+        </div>
+      </div>
+
+      <!-- Map placeholder -->
+      <div class="map-embed">
+        <div style="font-size:3rem;">📍</div>
+        <p style="color:rgba(255,255,255,0.8);font-weight:600;">Odyssey IT Park, Thane West</p>
+        <a href="https://maps.google.com/?q=Odyssey+IT+Park+Thane" target="_blank" style="color:#c9973e;font-size:0.85rem;text-decoration:none;">Open in Google Maps →</a>
+      </div>
+    </div>
+
+    <!-- RIGHT: FORM -->
+    <div>
+      <div class="contact-form" style="border-radius:20px;">
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.6rem;color:#0d1b2a;margin-bottom:8px;">Send Us a Message</h3>
+        <p style="color:#6b7280;font-size:0.9rem;margin-bottom:28px;">Fill out the form below and we'll get back to you within 24 hours.</p>
+
+        <form id="contactForm" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">First Name *</label>
+              <input type="text" id="fname" placeholder="First name" required />
+            </div>
+            <div class="form-group">
+              <label for="lname">Last Name *</label>
+              <input type="text" id="lname" placeholder="Last name" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" placeholder="your@email.com" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" placeholder="+91 XXXXX XXXXX" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="company">Company / Business Name</label>
+            <input type="text" id="company" placeholder="Your company name" />
+          </div>
+          <div class="form-group">
+            <label for="service">Service You're Interested In *</label>
+            <select id="service" required>
+              <option value="">— Select a service —</option>
+              <option>Search Engine Optimization (SEO)</option>
+              <option>Social Media Marketing</option>
+              <option>Paid Advertising (Google / Meta Ads)</option>
+              <option>Website Design &amp; Development</option>
+              <option>Graphic Design &amp; Branding</option>
+              <option>Content Marketing</option>
+              <option>Performance Marketing</option>
+              <option>Complete Digital Marketing Package</option>
+              <option>Not Sure – Need Consultation</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="budget">Monthly Budget Range</label>
+            <select id="budget">
+              <option value="">— Select budget —</option>
+              <option>Under ₹10,000 / month</option>
+              <option>₹10,000 – ₹25,000 / month</option>
+              <option>₹25,000 – ₹50,000 / month</option>
+              <option>₹50,000 – ₹1,00,000 / month</option>
+              <option>₹1,00,000+ / month</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Tell Us About Your Goals *</label>
+            <textarea id="message" rows="4" placeholder="Describe your business, current challenges, and what you're hoping to achieve..." required></textarea>
+          </div>
+          <button type="submit" class="btn-submit" id="submitBtn">Send Message →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="padding:80px 5%;background:#fff;" class="fade-up">
+  <div class="container" style="max-width:800px;">
+    <div class="section-header">
+      <p class="section-label">FAQs</p>
+      <h2 class="section-title">Frequently Asked <span>Questions</span></h2>
+    </div>
+    <div id="faqList">
+      <div class="faq-item open">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>How soon can you start working on my project?</span>
+          <span class="faq-arrow">▼</span>
+        </div>
+        <p class="faq-answer">We typically onboard new clients within 3–5 business days after the initial consultation and agreement. Urgent projects can be fast-tracked. We'll give you a clear timeline during our discovery call.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Do you work with small businesses and startups?</span>
+          <span class="faq-arrow">▼</span>
+        </div>
+        <p class="faq-answer">Absolutely! We work with businesses of all sizes — from solo entrepreneurs to large enterprises. We create tailored packages to suit every budget and growth stage.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>How long does SEO take to show results?</span>
+          <span class="faq-arrow">▼</span>
+        </div>
+        <p class="faq-answer">SEO is a long-term investment. Most clients see noticeable improvements in 3–4 months, with significant ranking gains between months 4–6. We provide monthly reports so you can track progress every step of the way.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>What makes Ocean Bridge different from other agencies?</span>
+          <span class="faq-arrow">▼</span>
+        </div>
+        <p class="faq-answer">We focus on measurable results, not vanity metrics. Every strategy is customized for your specific business goals. You'll have a dedicated account manager, transparent monthly reporting, and a team that truly cares about your growth.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Do you offer a free consultation?</span>
+          <span class="faq-arrow">▼</span>
+        </div>
+        <p class="faq-answer">Yes! We offer a free 30-minute consultation call where we analyze your current digital presence, understand your goals, and suggest the best strategies. No pressure, no obligations — just valuable insights.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>What industries do you work with?</span>
+          <span class="faq-arrow">▼</span>
+        </div>
+        <p class="faq-answer">We've worked across healthcare, real estate, e-commerce, education, food &amp; beverage, fashion, finance, and more. Our data-driven approach adapts to any industry.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOTTOM CTA -->
+<section class="cta-section fade-up">
+  <div class="container" style="position:relative;z-index:1;">
+    <p class="section-label" style="color:#c9973e;text-align:center;">Free Consultation</p>
+    <h2>Not Sure Where to Start? <span>Let's Talk.</span></h2>
+    <p>Book a free 30-minute strategy call and get a custom roadmap for your digital growth.</p>
+    <div class="hero-btns" style="justify-content:center;">
+      <a href="tel:+918591230032" class="btn-primary">📞 Call Now: +91 85912 30032</a>
+      <a href="https://wa.me/918591230032" class="btn-outline">💬 WhatsApp Us</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo-text">Ocean<span>Bridge</span></div>
+        <p>Turning Clicks into Connections, and Connections into Growth. Your trusted digital marketing partner in Thane, Mumbai.</p>
+        <div class="footer-social">
+          <a href="#" class="social-link">f</a><a href="#" class="social-link">in</a>
+          <a href="#" class="social-link">yt</a><a href="#" class="social-link">ig</a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Services</h4><ul>
+        <li><a href="services.html">SEO</a></li><li><a href="services.html">Social Media</a></li>
+        <li><a href="services.html">Paid Ads</a></li><li><a href="services.html">Web Development</a></li>
+        <li><a href="services.html">Graphic Design</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Company</h4><ul>
+        <li><a href="about.html">About Us</a></li><li><a href="case-studies.html">Case Studies</a></li>
+        <li><a href="contact.html">Contact</a></li><li><a href="#">Privacy Policy</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul>
+        <li><a href="tel:+918591230032">+91 85912 30032</a></li>
+        <li><a href="mailto:connect.oceanbridge@gmail.com">connect.oceanbridge@gmail.com</a></li>
+        <li><a href="#">601 Odyssey IT Park, Thane</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Ocean Bridge. All rights reserved.</p>
+      <p>Designed &amp; Developed with ❤️ by Ocean Bridge Team</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+function toggleFaq(el) {
+  const item = el.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+#hero-wrap{position:relative;width:100%;min-height:520px;overflow:hidden;background:#06010f;font-family:'Segoe UI',system-ui,sans-serif;border-radius:12px}
+#hero-canvas{position:absolute;inset:0;width:100%;height:100%}
+#hero-ui{position:relative;z-index:10;display:flex;flex-direction:column;justify-content:center;padding:52px 56px;min-height:520px;max-width:660px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(120,80,200,0.18);border:1px solid rgba(150,100,255,0.35);border-radius:50px;padding:7px 16px;font-size:12px;color:#c9b8ff;letter-spacing:0.04em;margin-bottom:28px;width:fit-content}
+.badge-dot{width:7px;height:7px;border-radius:50%;background:#f59e0b}
+h1{font-size:clamp(32px,5vw,58px);font-weight:800;line-height:1.1;color:#fff;margin-bottom:20px;letter-spacing:-0.02em}
+h1 .clicks{color:#a855f7;font-style:italic}
+.sub{font-size:clamp(13px,1.5vw,16px);color:rgba(200,190,230,0.72);line-height:1.65;max-width:480px;margin-bottom:36px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn-primary{background:linear-gradient(135deg,#7c3aed,#c026d3);color:#fff;border:none;padding:14px 28px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;letter-spacing:0.02em;transition:opacity .2s}
+.btn-primary:hover{opacity:.85}
+.btn-outline{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,0.35);padding:13px 28px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;letter-spacing:0.02em;transition:border-color .2s}
+.btn-outline:hover{border-color:rgba(255,255,255,0.7)}
+</style>
+
+<div id="hero-wrap">
+  <canvas id="hero-canvas"></canvas>
+  <!-- UI removed to be used as background -->
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  const wrap = document.getElementById('hero-wrap');
+  const canvas = document.getElementById('hero-canvas');
+
+  function getSize(){ return {w: wrap.offsetWidth||680, h: wrap.offsetHeight||520}; }
+  let {w,h} = getSize();
+
+  const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:false});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  renderer.setSize(w, h);
+  renderer.setClearColor(0x06010f, 1);
+
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x06010f, 0.018);
+
+  const camera = new THREE.PerspectiveCamera(65, w/h, 0.1, 500);
+  camera.position.set(0, 0, 30);
+
+  const clock = new THREE.Clock();
+
+  /* ---- PARTICLES ---- */
+  const PC = 2200;
+  const pGeo = new THREE.BufferGeometry();
+  const pos = new Float32Array(PC*3), col = new Float32Array(PC*3), sz = new Float32Array(PC), ph = new Float32Array(PC), spd = new Float32Array(PC);
+  const pal = [[0.0,0.7,1.0],[0.55,0.1,1.0],[0.0,0.9,0.85],[0.85,0.3,1.0],[1,1,1],[0.2,0.5,1.0]];
+  for(let i=0;i<PC;i++){
+    pos[i*3]=(Math.random()-.5)*100; pos[i*3+1]=(Math.random()-.5)*60; pos[i*3+2]=(Math.random()-.5)*55;
+    const c=pal[Math.floor(Math.random()*pal.length)];
+    col[i*3]=c[0]; col[i*3+1]=c[1]; col[i*3+2]=c[2];
+    sz[i]=Math.random()*3+0.3; ph[i]=Math.random()*Math.PI*2; spd[i]=Math.random()*0.25+0.04;
+  }
+  pGeo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  pGeo.setAttribute('color',new THREE.BufferAttribute(col,3));
+  const pMat = new THREE.PointsMaterial({size:0.2,vertexColors:true,transparent:true,opacity:0.9,sizeAttenuation:true,blending:THREE.AdditiveBlending,depthWrite:false});
+  const pts = new THREE.Points(pGeo,pMat);
+  scene.add(pts);
+
+  /* ---- NETWORK NODES ---- */
+  const NC = 70;
+  const nodes = Array.from({length:NC},()=>new THREE.Vector3((Math.random()-.5)*65,(Math.random()-.5)*38,(Math.random()-.5)*25));
+  const lVerts=[],lCols=[];
+  nodes.forEach((a,i)=>nodes.forEach((b,j)=>{
+    if(j<=i) return;
+    const d=a.distanceTo(b);
+    if(d<16){
+      lVerts.push(a.x,a.y,a.z,b.x,b.y,b.z);
+      const t=1-d/16;
+      lCols.push(0,0.45*t,t, 0,0.45*t,t);
+    }
+  }));
+  const lGeo=new THREE.BufferGeometry();
+  lGeo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(lVerts),3));
+  lGeo.setAttribute('color',new THREE.BufferAttribute(new Float32Array(lCols),3));
+  const lMat=new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:0.2,blending:THREE.AdditiveBlending,depthWrite:false});
+  scene.add(new THREE.LineSegments(lGeo,lMat));
+
+  /* node dots */
+  const ndGeo=new THREE.SphereGeometry(0.09,5,5);
+  nodes.forEach(n=>{
+    const m=new THREE.MeshBasicMaterial({color:Math.random()>.5?0x00ddff:0x9944ff,transparent:true,opacity:0.75,blending:THREE.AdditiveBlending});
+    const mesh=new THREE.Mesh(ndGeo,m);
+    mesh.position.copy(n);
+    scene.add(mesh);
+  });
+
+  /* ---- ENERGY RINGS ---- */
+  const rings=[];
+  [[8,0x00ccff,0.14,0,0.5],[13,0x7722ff,0.1,0.4,0.2],[18,0x00ffcc,0.08,0.8,-.3],[23,0x9933cc,0.06,-.5,0.6],[28,0x0099ff,0.05,1.0,-.5]].forEach(([r,clr,op,rx,rz])=>{
+    const g=new THREE.TorusGeometry(r,0.04,4,140);
+    const m=new THREE.MeshBasicMaterial({color:clr,transparent:true,opacity:op,blending:THREE.AdditiveBlending,depthWrite:false});
+    const mesh=new THREE.Mesh(g,m);
+    mesh.rotation.x=Math.PI/2+rx; mesh.rotation.z=rz; mesh.position.z=-8;
+    rings.push(mesh); scene.add(mesh);
+  });
+
+  /* ---- WAVE LINES (horizontal energy streams) ---- */
+  const waveLines=[];
+  for(let w2=0;w2<8;w2++){
+    const pts2=[];
+    const yOff=(w2-3.5)*5;
+    for(let x=-55;x<=55;x+=1.5) pts2.push(new THREE.Vector3(x,yOff,-5+Math.random()*3));
+    const wGeo=new THREE.BufferGeometry().setFromPoints(pts2);
+    const wMat=new THREE.LineBasicMaterial({color:w2%2===0?0x0088ff:0x7700cc,transparent:true,opacity:0.07,blending:THREE.AdditiveBlending});
+    const wLine=new THREE.Line(wGeo,wMat);
+    waveLines.push({mesh:wLine,pts:pts2,yOff,phase:Math.random()*Math.PI*2,geo:wGeo});
+    scene.add(wLine);
+  }
+
+  /* ---- GEOMETRIC WIREFRAMES ---- */
+  const gShapes=[];
+  const geoPool=[new THREE.OctahedronGeometry(1.4,0),new THREE.IcosahedronGeometry(1.1,0),new THREE.TetrahedronGeometry(1.3,0)];
+  for(let i=0;i<10;i++){
+    const g=new THREE.WireframeGeometry(geoPool[i%3]);
+    const m=new THREE.LineBasicMaterial({color:[0x00eeff,0x9933ff,0x00ffcc,0x6600ff][i%4],transparent:true,opacity:0.12+Math.random()*0.12,blending:THREE.AdditiveBlending});
+    const mesh=new THREE.LineSegments(g,m);
+    mesh.position.set((Math.random()-.5)*50,(Math.random()-.5)*30,(Math.random()-.5)*15);
+    mesh.userData={rx:Math.random()*.006-.003,ry:Math.random()*.008-.004,rz:Math.random()*.004-.002,floatSpd:Math.random()*.012+.005,floatPh:Math.random()*Math.PI*2,baseY:mesh.position.y};
+    gShapes.push(mesh); scene.add(mesh);
+  }
+
+  /* ---- LIGHT TRAIL (moving bright dot) ---- */
+  const trailCount=3;
+  const trails=[];
+  for(let t=0;t<trailCount;t++){
+    const tGeo=new THREE.SphereGeometry(0.12,6,6);
+    const tMat=new THREE.MeshBasicMaterial({color:[0x00ffff,0xaa44ff,0x00ffaa][t],transparent:true,opacity:0.9,blending:THREE.AdditiveBlending});
+    const tMesh=new THREE.Mesh(tGeo,tMat);
+    trails.push({mesh:tMesh,speed:0.4+t*0.15,phase:t*2.1,radius:12+t*5,yAmp:4+t*2});
+    scene.add(tMesh);
+  }
+
+  /* ---- ANIMATE ---- */
+  let raf;
+  function animate(){
+    raf=requestAnimationFrame(animate);
+    const t=clock.getElapsedTime();
+
+    /* float particles */
+    const pa=pGeo.attributes.position.array;
+    for(let i=0;i<PC;i++){
+      pa[i*3+1]+=Math.sin(t*spd[i]+ph[i])*0.003;
+      pa[i*3]+=Math.cos(t*spd[i]*0.7+ph[i])*0.002;
+    }
+    pGeo.attributes.position.needsUpdate=true;
+
+    /* rings */
+    rings.forEach((r,i)=>{ r.rotation.z+=0.0008*(i%2===0?1:-1); r.rotation.x+=0.0004; });
+
+    /* wave lines */
+    waveLines.forEach(({pts:p,yOff,phase,geo})=>{
+      const arr=geo.attributes.position.array;
+      for(let i=0;i<p.length;i++){
+        arr[i*3+1]=yOff+Math.sin(t*0.6+i*0.18+phase)*1.4+Math.sin(t*1.1+i*0.09+phase)*0.6;
+      }
+      geo.attributes.position.needsUpdate=true;
+    });
+
+    /* geo shapes */
+    gShapes.forEach(s=>{
+      s.rotation.x+=s.userData.rx; s.rotation.y+=s.userData.ry; s.rotation.z+=s.userData.rz;
+      s.position.y=s.userData.baseY+Math.sin(t*s.userData.floatSpd+s.userData.floatPh)*1.2;
+    });
+
+    /* trails */
+    trails.forEach(({mesh,speed,phase,radius,yAmp})=>{
+      mesh.position.x=Math.cos(t*speed+phase)*radius;
+      mesh.position.y=Math.sin(t*speed*0.7+phase)*yAmp;
+      mesh.position.z=Math.sin(t*speed*0.4+phase)*8-3;
+    });
+
+    /* slow camera drift */
+    camera.position.x=Math.sin(t*0.08)*3;
+    camera.position.y=Math.cos(t*0.06)*1.5;
+    camera.lookAt(0,0,0);
+
+    renderer.render(scene,camera);
+  }
+  animate();
+
+  /* resize */
+  const ro=new ResizeObserver(()=>{
+    const {w:nw,h:nh}=getSize();
+    renderer.setSize(nw,nh);
+    camera.aspect=nw/nh; camera.updateProjectionMatrix();
+  });
+  ro.observe(wrap);
+})();
+</script>

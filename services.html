@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Marketing Services | Ocean Bridge Agency Thane</title>
+  <meta name="description" content="Explore Ocean Bridge's complete digital marketing services — SEO, Social Media, PPC, Web Design, Branding & Content Marketing in Mumbai." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <style>
+    .service-detail { padding: 80px 5%; border-bottom: 1px solid #e8edf3; }
+    .service-detail:nth-child(even) { background: #f8fafc; }
+    .service-detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; max-width: 1200px; margin: 0 auto; }
+    .service-detail:nth-child(even) .service-detail-grid { direction: rtl; }
+    .service-detail:nth-child(even) .service-detail-grid > * { direction: ltr; }
+    .service-visual { border-radius: 20px; overflow: hidden; height: 380px; display: flex; align-items: center; justify-content: center; font-size: 6rem; }
+    .sub-list { list-style: none; display: flex; flex-direction: column; gap: 12px; margin: 24px 0; }
+    .sub-list li { display: flex; align-items: center; gap: 10px; color: #374151; font-size: 0.92rem; }
+    .sub-list li::before { content: '✓'; color: #c9973e; font-weight: 700; flex-shrink: 0; }
+    @media(max-width:768px){ .service-detail-grid { grid-template-columns: 1fr; } .service-detail:nth-child(even) .service-detail-grid { direction: ltr; } .service-visual { height: 220px; font-size: 4rem; } }
+  </style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">
+    <svg class="nav-logo-svg" viewBox="0 0 52 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="9" y1="4" x2="9" y2="58" stroke="#c8902a" stroke-width="3" stroke-linecap="round" class="logo-path"/>
+      <path d="M9 4 Q37 4 37 18 Q37 32 9 32" stroke="#c8902a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" class="logo-path-2"/>
+      <circle cx="28" cy="46" r="16" stroke="#c8902a" stroke-width="3" fill="none" class="logo-path-3"/>
+    </svg>
+    <span class="nav-logo-text">Ocean<span>Bridge</span></span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html" class="active">Services</a></li>
+    <li><a href="case-studies.html">Case Studies</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="contact.html" class="nav-cta">Get Started</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a>
+  <a href="case-studies.html">Case Studies</a><a href="contact.html">Contact</a>
+  <a href="contact.html" class="nav-cta" style="text-align:center;margin-top:8px;">Get Started</a>
+</div>
+
+<!-- PAGE HERO -->
+<div style="background:linear-gradient(135deg,#0a1628 0%,#1a2f4e 100%);padding:160px 5% 80px;text-align:center;position:relative;overflow:hidden;">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(201,151,62,0.1) 0%,transparent 70%);"></div>
+  <div style="position:relative;z-index:1;">
+    <p class="section-label">What We Offer</p>
+    <h1 style="font-family:'Playfair Display',serif;font-size:clamp(2.2rem,4vw,3.5rem);color:#fff;margin-bottom:16px;">Our Digital Marketing <span style="color:#c9973e;font-style:italic;">Services</span></h1>
+    <p style="color:rgba(255,255,255,0.7);max-width:600px;margin:0 auto;line-height:1.8;">End-to-end digital solutions designed to grow your brand, generate leads, and maximize your ROI.</p>
+  </div>
+</div>
+
+<!-- SERVICES OVERVIEW -->
+<section style="padding:80px 5%;background:#fff;" class="fade-up">
+  <div class="container">
+    <div class="services-grid">
+      <a href="#seo" style="text-decoration:none;" class="service-card fade-up">
+        <div class="card-icon">🔍</div>
+        <h3>SEO</h3>
+        <p>Rank higher on Google and drive consistent organic traffic that converts.</p>
+        <span class="card-link">Explore →</span>
+      </a>
+      <a href="#social" style="text-decoration:none;" class="service-card fade-up">
+        <div class="card-icon">📱</div>
+        <h3>Social Media</h3>
+        <p>Build an engaged audience and powerful brand community across platforms.</p>
+        <span class="card-link">Explore →</span>
+      </a>
+      <a href="#ppc" style="text-decoration:none;" class="service-card fade-up">
+        <div class="card-icon">🎯</div>
+        <h3>Paid Ads (PPC)</h3>
+        <p>Data-driven ad campaigns on Google and Meta for maximum ROI.</p>
+        <span class="card-link">Explore →</span>
+      </a>
+      <a href="#web" style="text-decoration:none;" class="service-card fade-up">
+        <div class="card-icon">💻</div>
+        <h3>Web Development</h3>
+        <p>Fast, beautiful, and conversion-optimized websites and landing pages.</p>
+        <span class="card-link">Explore →</span>
+      </a>
+      <a href="#design" style="text-decoration:none;" class="service-card fade-up">
+        <div class="card-icon">🎨</div>
+        <h3>Graphic Design</h3>
+        <p>Stunning visuals and brand identity that make your business unforgettable.</p>
+        <span class="card-link">Explore →</span>
+      </a>
+      <a href="#content" style="text-decoration:none;" class="service-card fade-up">
+        <div class="card-icon">✍️</div>
+        <h3>Content Marketing</h3>
+        <p>Compelling content strategy that builds authority and drives organic growth.</p>
+        <span class="card-link">Explore →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SEO -->
+<div class="service-detail fade-up" id="seo">
+  <div class="service-detail-grid">
+    <div class="service-visual" style="background:linear-gradient(135deg,#0d1b2a,#2c4a6e);">🔍</div>
+    <div>
+      <p class="section-label">Service 01</p>
+      <h2 class="section-title">Search Engine <span>Optimization</span></h2>
+      <p style="color:#6b7280;line-height:1.8;margin-bottom:8px;">Get your business to the top of Google search results and drive consistent organic traffic that converts. Our SEO experts use proven white-hat techniques to build sustainable rankings.</p>
+      <ul class="sub-list">
+        <li>Technical SEO Audit &amp; On-Page Optimization</li>
+        <li>Keyword Research &amp; Competitor Analysis</li>
+        <li>Link Building &amp; Domain Authority Growth</li>
+        <li>Local SEO for Google Business Profile</li>
+        <li>Monthly Ranking &amp; Traffic Reports</li>
+        <li>E-commerce SEO &amp; Product Optimization</li>
+      </ul>
+      <a href="contact.html" class="btn-primary">Get SEO Proposal →</a>
+    </div>
+  </div>
+</div>
+
+<!-- SOCIAL MEDIA -->
+<div class="service-detail fade-up" id="social">
+  <div class="service-detail-grid">
+    <div class="service-visual" style="background:linear-gradient(135deg,#1a0a3a,#4a2a6e);">📱</div>
+    <div>
+      <p class="section-label">Service 02</p>
+      <h2 class="section-title">Social Media <span>Marketing</span></h2>
+      <p style="color:#6b7280;line-height:1.8;margin-bottom:8px;">Build a powerful social presence that engages your audience and converts followers into loyal customers. We manage Instagram, Facebook, LinkedIn, and more.</p>
+      <ul class="sub-list">
+        <li>Social Media Strategy &amp; Content Calendar</li>
+        <li>Professional Graphic &amp; Video Content Creation</li>
+        <li>Instagram Reels &amp; Short-Form Video</li>
+        <li>Community Management &amp; Engagement</li>
+        <li>Influencer Marketing Collaborations</li>
+        <li>Monthly Analytics &amp; Performance Reports</li>
+      </ul>
+      <a href="contact.html" class="btn-primary">Get Social Media Plan →</a>
+    </div>
+  </div>
+</div>
+
+<!-- PPC -->
+<div class="service-detail fade-up" id="ppc">
+  <div class="service-detail-grid">
+    <div class="service-visual" style="background:linear-gradient(135deg,#1a2a0a,#3a5a20);">🎯</div>
+    <div>
+      <p class="section-label">Service 03</p>
+      <h2 class="section-title">Paid Advertising <span>(PPC)</span></h2>
+      <p style="color:#6b7280;line-height:1.8;margin-bottom:8px;">Get instant visibility and targeted traffic with expertly managed paid advertising campaigns. We optimize every rupee of your ad budget for maximum returns.</p>
+      <ul class="sub-list">
+        <li>Google Search &amp; Display Ads</li>
+        <li>Meta (Facebook &amp; Instagram) Ads</li>
+        <li>YouTube Advertising Campaigns</li>
+        <li>Retargeting &amp; Remarketing Campaigns</li>
+        <li>Landing Page Design &amp; A/B Testing</li>
+        <li>Conversion Tracking &amp; ROI Reporting</li>
+      </ul>
+      <a href="contact.html" class="btn-primary">Get PPC Audit →</a>
+    </div>
+  </div>
+</div>
+
+<!-- WEB DEVELOPMENT -->
+<div class="service-detail fade-up" id="web">
+  <div class="service-detail-grid">
+    <div class="service-visual" style="background:linear-gradient(135deg,#2a1a0a,#5a3a20);">💻</div>
+    <div>
+      <p class="section-label">Service 04</p>
+      <h2 class="section-title">Website Design &amp; <span>Development</span></h2>
+      <p style="color:#6b7280;line-height:1.8;margin-bottom:8px;">Your website is your most powerful sales tool. We build fast, beautiful, mobile-friendly websites that are designed to convert visitors into customers.</p>
+      <ul class="sub-list">
+        <li>Custom Business &amp; E-Commerce Websites</li>
+        <li>High-Converting Landing Pages</li>
+        <li>WordPress Development &amp; Maintenance</li>
+        <li>Mobile-First Responsive Design</li>
+        <li>Website Speed &amp; Performance Optimization</li>
+        <li>CMS Training &amp; Ongoing Support</li>
+      </ul>
+      <a href="contact.html" class="btn-primary">Discuss Your Website →</a>
+    </div>
+  </div>
+</div>
+
+<!-- GRAPHIC DESIGN -->
+<div class="service-detail fade-up" id="design">
+  <div class="service-detail-grid">
+    <div class="service-visual" style="background:linear-gradient(135deg,#2a0a1a,#5a2040);">🎨</div>
+    <div>
+      <p class="section-label">Service 05</p>
+      <h2 class="section-title">Graphic Design &amp; <span>Branding</span></h2>
+      <p style="color:#6b7280;line-height:1.8;margin-bottom:8px;">Create a strong, memorable brand identity that sets you apart from competitors and builds lasting trust with your audience.</p>
+      <ul class="sub-list">
+        <li>Logo Design &amp; Brand Identity Systems</li>
+        <li>Social Media Post &amp; Story Templates</li>
+        <li>Marketing Collateral (Brochures, Flyers)</li>
+        <li>Brand Guidelines &amp; Style Guides</li>
+        <li>Packaging &amp; Print Design</li>
+        <li>Motion Graphics &amp; Animated Content</li>
+      </ul>
+      <a href="contact.html" class="btn-primary">Start Branding Project →</a>
+    </div>
+  </div>
+</div>
+
+<!-- CONTENT MARKETING -->
+<div class="service-detail fade-up" id="content">
+  <div class="service-detail-grid">
+    <div class="service-visual" style="background:linear-gradient(135deg,#0a1a2a,#204060);">✍️</div>
+    <div>
+      <p class="section-label">Service 06</p>
+      <h2 class="section-title">Content <span>Marketing</span></h2>
+      <p style="color:#6b7280;line-height:1.8;margin-bottom:8px;">Build authority, trust, and organic reach with strategic content that educates your audience and positions your brand as an industry leader.</p>
+      <ul class="sub-list">
+        <li>Blog Writing &amp; Article Creation</li>
+        <li>Video Script Writing &amp; Production</li>
+        <li>Email Marketing &amp; Newsletter Campaigns</li>
+        <li>Case Study &amp; Whitepaper Writing</li>
+        <li>YouTube SEO &amp; Channel Management</li>
+        <li>Content Strategy &amp; Editorial Calendar</li>
+      </ul>
+      <a href="contact.html" class="btn-primary">Build Content Strategy →</a>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="cta-section fade-up">
+  <div class="container" style="position:relative;z-index:1;">
+    <p class="section-label" style="color:#c9973e;text-align:center;">Ready to Grow?</p>
+    <h2>Get a <span>Free Digital Audit</span> Today</h2>
+    <p>We'll analyze your current digital presence and show you exactly where the growth opportunities are.</p>
+    <div class="hero-btns" style="justify-content:center;">
+      <a href="contact.html" class="btn-primary">Claim Free Audit →</a>
+      <a href="case-studies.html" class="btn-outline">See Our Results</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo-text">Ocean<span>Bridge</span></div>
+        <p>Turning Clicks into Connections, and Connections into Growth. Your trusted digital marketing partner in Thane, Mumbai.</p>
+        <div class="footer-social">
+          <a href="#" class="social-link">f</a><a href="#" class="social-link">in</a>
+          <a href="#" class="social-link">yt</a><a href="#" class="social-link">ig</a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Services</h4><ul>
+        <li><a href="#seo">SEO</a></li><li><a href="#social">Social Media</a></li>
+        <li><a href="#ppc">Paid Ads</a></li><li><a href="#web">Web Development</a></li>
+        <li><a href="#design">Graphic Design</a></li><li><a href="#content">Content Marketing</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Company</h4><ul>
+        <li><a href="about.html">About Us</a></li><li><a href="case-studies.html">Case Studies</a></li>
+        <li><a href="contact.html">Contact</a></li><li><a href="#">Privacy Policy</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul>
+        <li><a href="tel:+918591230032">+91 85912 30032</a></li>
+        <li><a href="mailto:connect.oceanbridge@gmail.com">connect.oceanbridge@gmail.com</a></li>
+        <li><a href="#">601 Odyssey IT Park, Thane</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Ocean Bridge. All rights reserved.</p>
+      <p>Designed &amp; Developed with ❤️ by Ocean Bridge Team</p>
+    </div>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
